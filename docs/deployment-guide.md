@@ -21,6 +21,13 @@ Use where a central policy team needs to manage trust routing across multiple au
 ### 4. HTTP service deployment
 Use where teams want a simple network-facing reference implementation for authorization, recognition, verification, and audit bundle export.
 
+The repository Dockerfile uses Python 3.15. PR CI builds the image and imports
+the installed verifier and runtime dependencies inside it; the Python matrix
+also runs `make validate` on 3.15. This is packaging compatibility evidence,
+not a production deployment test, image security assessment or proof of a
+live registry integration. Pin an image digest and validate the actual service
+configuration, trust inputs, freshness policy and network boundary before use.
+
 ## Appraisal service guidance
 
 Process-aware verification can remain local for simple deployments. For larger deployments, appraisal logic can be separated into its own service so teams can evolve thresholds, signal handling, and scoring independently from verifier code.
