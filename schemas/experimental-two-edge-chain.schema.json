@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sankarshanmukhopadhyay.github.io/cawg-trqp-verifier-refimpl/schemas/experimental-two-edge-chain.schema.json",
+  "title": "Experimental two-edge signed-term assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "request_status", "parent_integrity", "child_integrity", "chain_at_use", "chain_current", "assured_authority", "trusted_time", "delegation_status_evidence", "registry_recognition", "c2pa_binding", "reason"],
+  "properties": {
+    "profile": {"const": "experimental-two-edge-chain/0.1"},
+    "request_status": {"enum": ["valid", "invalid"]},
+    "parent_integrity": {"enum": ["verified", "invalid", "indeterminate", "not_checked"]},
+    "child_integrity": {"enum": ["verified", "invalid", "indeterminate", "not_checked"]},
+    "chain_at_use": {"enum": ["signed_terms_in_scope", "signed_terms_out_of_scope", "indeterminate"]},
+    "chain_current": {"enum": ["signed_terms_in_scope", "signed_terms_out_of_scope", "indeterminate"]},
+    "assured_authority": {"const": "indeterminate"},
+    "trusted_time": {"const": "not_checked"},
+    "delegation_status_evidence": {"const": "not_checked"},
+    "registry_recognition": {"const": "not_checked"},
+    "c2pa_binding": {"const": "not_checked"},
+    "reason": {"enum": ["request_invalid", "edge_integrity_unavailable", "edge_link_mismatch", "requested_actor_out_of_scope", "child_not_attenuated_or_onward_grant_missing", "signed_chain_terms_only_external_authority_unverified"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"chain_at_use": {"const": "signed_terms_in_scope"}}}, "then": {"properties": {"request_status": {"const": "valid"}, "parent_integrity": {"const": "verified"}, "child_integrity": {"const": "verified"}, "reason": {"const": "signed_chain_terms_only_external_authority_unverified"}}}},
+    {"if": {"properties": {"chain_current": {"const": "signed_terms_in_scope"}}}, "then": {"properties": {"request_status": {"const": "valid"}, "parent_integrity": {"const": "verified"}, "child_integrity": {"const": "verified"}, "reason": {"const": "signed_chain_terms_only_external_authority_unverified"}}}}
+  ]
+}
