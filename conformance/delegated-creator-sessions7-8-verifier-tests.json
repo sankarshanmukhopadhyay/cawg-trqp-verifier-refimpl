@@ -1,0 +1,374 @@
+{
+  "schema_version": "0.1",
+  "status": "informative reconciliation; draft use cases are not CAWG-approved; no draft verifier test is established end-to-end",
+  "basis": {
+    "meeting": "CAWG Delegated Creator Taskforce Sessions 7 and 8, 4 and 7 December 2026",
+    "drafts": "Use cases 1, 2, 3 and 6, draft v0.1 dated 9 December 2026; use case 6 planned for Session 9",
+    "source_access": "Taskforce-provided meeting archive; source PDFs are not reproduced in this repository"
+  },
+  "interpretation": {
+    "partial": "A listed local test exercises a related mechanism, but not the draft's complete result or independently trusted evidence.",
+    "not_implemented": "The stated verification mechanism is absent from the local consumer path.",
+    "external_evidence": "The claimed outcome requires authentic signed assets, trusted time, issuer recognition or independent replay that has not been supplied.",
+    "decision_required": "A policy or representation decision is needed before a verifier can assert the proposed outcome."
+  },
+  "cases": [
+    {
+      "id": "CAWG-DCTF-2026-001",
+      "title": "Verified paid sponsorship",
+      "source_status": "draft discussed in Session 7",
+      "tests": [
+        [
+          "T1",
+          "paid label from brand-agency-creator chain",
+          "not_implemented",
+          "Signed onward delegation and public label policy are absent.",
+          null
+        ],
+        [
+          "T2",
+          "agency credential outside brand grant",
+          "not_implemented",
+          "No parent-to-child grant scope check exists.",
+          null
+        ],
+        [
+          "T3",
+          "missing creator countersignature",
+          "partial",
+          "Local two-party integrity rejects a missing delegate signature; no actual sponsorship credential is verified.",
+          "tests/test_experimental_two_party_delegation.py"
+        ],
+        [
+          "T4",
+          "twenty creators, one refusal",
+          "partial",
+          "Per-recipient isolation is tested for local records, not twenty authentic credentials or labels.",
+          "tests/test_taskforce_multi_recipient_isolation.py"
+        ],
+        [
+          "T5",
+          "ingredient cutdown retains label",
+          "external_evidence",
+          "Requires signed ingredient lineage and a display policy.",
+          null
+        ],
+        [
+          "T6",
+          "revocation preserves earlier signed video",
+          "external_evidence",
+          "Caller-supplied time does not establish trusted historical signing and revocation state.",
+          null
+        ],
+        [
+          "T7",
+          "video signed after posting window",
+          "partial",
+          "Local signed-term time boundary is checked using a caller-supplied use time.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T8",
+          "issuer absent from trust registry",
+          "partial",
+          "The local report cannot elevate registry recognition; no actual industry registry is queried.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T9",
+          "brand named without credential",
+          "partial",
+          "No signed terms yields no local authority claim; viewer label behavior is external.",
+          "tests/test_taskforce_operation_report_schema.py"
+        ],
+        [
+          "T10",
+          "no verification call to brand or agency",
+          "partial",
+          "The local operation is offline; actual status distribution and correlation have not been tested.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T11",
+          "brand replaces agency",
+          "not_implemented",
+          "Parent grant revocation and independent child status are not composed.",
+          null
+        ],
+        [
+          "T12",
+          "direct brand-to-creator grant",
+          "partial",
+          "One local edge can be assessed without independently recognized brand authority or asset binding.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T13",
+          "publication before final-cut approval",
+          "decision_required",
+          "The draft itself leaves contract-time activation versus final-cut approval open; a positive label cannot be assumed.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "CAWG-DCTF-2026-002",
+      "title": "Authorized publishing by a creator's manager",
+      "source_status": "draft discussed in Session 7",
+      "tests": [
+        [
+          "T1",
+          "authorized management post",
+          "external_evidence",
+          "Requires real artist/company binding, signed asset and governing display policy.",
+          null
+        ],
+        [
+          "T2",
+          "company has not countersigned",
+          "partial",
+          "Local two-party integrity rejects a missing signature, not the proposed publisher-only display.",
+          "tests/test_experimental_two_party_delegation.py"
+        ],
+        [
+          "T3",
+          "unauthorized staff signer",
+          "not_implemented",
+          "No company-to-staff signer authority check exists.",
+          null
+        ],
+        [
+          "T4",
+          "one of twelve artists terminates",
+          "partial",
+          "Recipient isolation is local; independently observed individual termination is untested.",
+          "tests/test_taskforce_multi_recipient_isolation.py"
+        ],
+        [
+          "T5",
+          "company-made graphic",
+          "decision_required",
+          "Publisher authority and creative-role attribution need a governed assertion/display rule.",
+          null
+        ],
+        [
+          "T6",
+          "sponsored post outside powers",
+          "partial",
+          "Purpose scope is checked locally; no public sponsored-post label is evaluated.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T7",
+          "termination preserves earlier posts",
+          "external_evidence",
+          "Trusted signing-time and historical termination evidence are absent.",
+          null
+        ],
+        [
+          "T8",
+          "staff signer revoked",
+          "not_implemented",
+          "No staff authorization and individual signer status lifecycle is assessed.",
+          null
+        ],
+        [
+          "T9",
+          "hijacked account without credential",
+          "partial",
+          "A missing grant is non-positive locally; account compromise is not detected.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T10",
+          "post on unauthorized channel",
+          "not_implemented",
+          "Operation scope has no separately signed channel field.",
+          null
+        ],
+        [
+          "T11",
+          "reserved act needs two signatures",
+          "not_implemented",
+          "The existing two signatures accept delegation terms; they do not enforce conditional co-signing of a post.",
+          null
+        ],
+        [
+          "T12",
+          "no verification call to artist or company",
+          "partial",
+          "The experiment makes no network calls; an operational status design remains open.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ]
+      ]
+    },
+    {
+      "id": "CAWG-DCTF-2026-003",
+      "title": "Commissioned freelance reporting",
+      "source_status": "draft discussed in Session 8",
+      "tests": [
+        [
+          "T1",
+          "photo on newsroom assignment",
+          "external_evidence",
+          "Requires authentic commission, capture signature, newsroom authority and asset coverage.",
+          null
+        ],
+        [
+          "T2",
+          "editor without commissioning authority",
+          "not_implemented",
+          "No newsroom-to-editor signer authorization is assessed.",
+          null
+        ],
+        [
+          "T3",
+          "one of five freelancers revoked",
+          "partial",
+          "Local recipient isolation is tested; authoritative individual status is absent.",
+          "tests/test_taskforce_multi_recipient_isolation.py"
+        ],
+        [
+          "T4",
+          "reporter has not countersigned",
+          "partial",
+          "A missing delegate signature is rejected, but identity-only display is not implemented.",
+          "tests/test_experimental_two_party_delegation.py"
+        ],
+        [
+          "T5",
+          "capture after assignment",
+          "partial",
+          "Local time scope is checked without a trusted capture time or independent identity verdict.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T6",
+          "frames outside assignment",
+          "partial",
+          "Resource scope is checked locally; no independent identity assertion is validated.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T7",
+          "mid-assignment revocation",
+          "external_evidence",
+          "A trusted before/after capture boundary and historical status source are missing.",
+          null
+        ],
+        [
+          "T8",
+          "old image falsely claimed as newsroom coverage",
+          "external_evidence",
+          "Requires authentic asset/ingredient verification and commission binding.",
+          null
+        ],
+        [
+          "T9",
+          "partner outlet validates syndicated copy",
+          "external_evidence",
+          "No signed asset transfer or independent partner verification has been reproduced.",
+          null
+        ],
+        [
+          "T10",
+          "no verification call to newsroom",
+          "partial",
+          "The local operation is offline; real credential/status lookup privacy is untested.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ]
+      ]
+    },
+    {
+      "id": "CAWG-DCTF-2026-006",
+      "title": "Authorized pseudonymous work",
+      "source_status": "draft for Session 9; not yet discussed",
+      "tests": [
+        [
+          "T1",
+          "official remix under stage name",
+          "external_evidence",
+          "Requires authentic label commission, stage-name binding, asset signature and display policy.",
+          null
+        ],
+        [
+          "T2",
+          "legal identity absent from file and check",
+          "external_evidence",
+          "Local report minimizes identity fields; actual signed file and status-check disclosures are unexamined.",
+          null
+        ],
+        [
+          "T3",
+          "account no longer controlled",
+          "not_implemented",
+          "No independent account-control rotation or loss-of-control evidence is evaluated.",
+          null
+        ],
+        [
+          "T4",
+          "missing stage-name countersignature",
+          "partial",
+          "A missing delegate signature fails local integrity; no official-claim display is implemented.",
+          "tests/test_experimental_two_party_delegation.py"
+        ],
+        [
+          "T5",
+          "unofficial third remix",
+          "external_evidence",
+          "Requires authentic commission/asset matching and separately verified identity.",
+          null
+        ],
+        [
+          "T6",
+          "account takeover and later upload",
+          "external_evidence",
+          "Requires authenticated takeover/status and trusted historical signing time.",
+          null
+        ],
+        [
+          "T7",
+          "fan remix titled official",
+          "partial",
+          "A title cannot establish local delegated authority; actual file and viewer display remain untested.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T8",
+          "status check hides viewer and creator",
+          "external_evidence",
+          "The local offline path emits no status request; a deployed status protocol is untested.",
+          null
+        ],
+        [
+          "T9",
+          "signed after commission expiry",
+          "partial",
+          "Local scope checks caller-supplied time, not asset signing time.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ],
+        [
+          "T10",
+          "no verification call to label",
+          "partial",
+          "Local experiment is offline; operational status distribution is not demonstrated.",
+          "tests/test_taskforce_wave1_assessment.py"
+        ]
+      ]
+    }
+  ],
+  "local_evidence": {
+    "two_party_integrity": "tests/test_experimental_two_party_delegation.py",
+    "single_edge_scope": "tests/test_taskforce_wave1_assessment.py",
+    "recipient_isolation": "tests/test_taskforce_multi_recipient_isolation.py",
+    "offline_demo": "scripts/run_taskforce_wave1_demo.py",
+    "external_gate": "docs/external-c2pa-validation-boundary.md"
+  },
+  "row_fields": [
+    "draft_test_id",
+    "draft_case",
+    "assessment",
+    "rationale",
+    "related_local_evidence"
+  ]
+}

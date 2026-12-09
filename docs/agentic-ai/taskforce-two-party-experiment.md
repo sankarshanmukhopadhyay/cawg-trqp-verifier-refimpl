@@ -73,6 +73,41 @@ signed C2PA assets or complete Taskforce use-case submissions. Authentic
 assets, trusted time, recognized registry/consent status, industry schema
 semantics and independent reproduction remain external gates in #75.
 
+### Sessions 7–8 draft verifier tests (4 and 7 December 2026)
+
+The [45-test disposition matrix](../../conformance/delegated-creator-sessions7-8-verifier-tests.json)
+reconciles draft use cases 1, 2, 3 and 6 (v0.1, dated 9 December) against
+related repository tests. Use case 6 is planned for Session 9 and has not been
+agreed there. The source PDFs were supplied to the Taskforce and are not
+reproduced in this repository. Each row identifies its draft test, an
+assessment and, for partial cases, the related local test. **Partial means
+only a related local mechanism is exercised**: none of the draft's complete
+viewer outcomes or genuine signed-asset interoperability is demonstrated.
+The matrix's inventory and file references are checked by
+`python scripts/validate_delegated_creator_traceability.py`; this check does
+not evaluate the adequacy of every substantive mapping.
+
+The smallest missing chain case is brand → agency → creator, including an
+agency credential outside the brand's grant and brand replacement of the
+agency. The existing operation assessor is single-edge. Its signed statement
+has no express onward-delegation permission, so evaluating two independent
+edges as a transferable mandate would be a false positive. Before a local
+chain experiment, settle an explicit signed right to delegate, permitted
+child scope and depth, link-specific status, and what evidence establishes
+each organization's signer authority. This is a local design dependency;
+CAWG retains authority over a common representation.
+
+The sponsorship draft's T13 proposes a paid label before final-cut approval
+while its open issues question whether approval must activate the credential.
+The matrix keeps that result decision-dependent. Neither a signed contract
+nor absence of a label establishes the required disclosure policy. Similarly,
+the manager's reserved-act co-signature concerns a particular publication,
+not the existing two signatures that establish local delegation integrity;
+it cannot be treated as subject consent. Historical label retention after
+revocation needs authenticated signing and status history, not merely the
+caller-supplied `used_at` value. These are deliberately non-positive states
+until the relevant evidence or policy is supplied.
+
 ## Offline authenticated source evidence (local experimental body)
 
 The [source evidence adapter](../../src/cawg_trqp_refimpl/experimental_source_evidence.py)

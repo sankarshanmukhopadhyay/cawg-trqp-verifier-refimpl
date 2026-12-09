@@ -8,6 +8,10 @@ nav_order: 1
 
 ## [Unreleased]
 
+### Documentation and assurance
+
+- Reconcile 45 proposed verifier tests in the December Delegated Creator Sessions 7–8 drafts with related local evidence, missing mechanisms, external evidence and upstream decisions. This inventory establishes no new CAWG conformance or viewer outcome.
+
 - Experimental Sessions 5–6 two-party delegation integrity, scope/consent assessment, offline source-claim authentication and closed public report schema. Six-case executable Wave 1 coverage and Q1–Q23 reconciliation; independent recognition, genuine signed-asset interoperability and legal consent remain unestablished.
 
 ### Cache and revocation consistency (PR #106, pending merge)
