@@ -28,9 +28,9 @@
         [
           "T2",
           "agency credential outside brand grant",
-          "not_implemented",
-          "No parent-to-child grant scope check exists.",
-          null
+          "partial",
+          "A local two-edge experiment rejects a signed child outside a signed parent grant; no authentic agency credential or recognized brand authority is verified.",
+          "tests/test_taskforce_two_edge_chain.py"
         ],
         [
           "T3",
@@ -362,7 +362,8 @@
     "single_edge_scope": "tests/test_taskforce_wave1_assessment.py",
     "recipient_isolation": "tests/test_taskforce_multi_recipient_isolation.py",
     "offline_demo": "scripts/run_taskforce_wave1_demo.py",
-    "external_gate": "docs/external-c2pa-validation-boundary.md"
+    "external_gate": "docs/external-c2pa-validation-boundary.md",
+    "two_edge_chain": "tests/test_taskforce_two_edge_chain.py"
   },
   "row_fields": [
     "draft_test_id",

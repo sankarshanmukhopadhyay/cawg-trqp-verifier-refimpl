@@ -10,6 +10,7 @@ nav_order: 1
 
 ### Documentation and assurance
 
+- Add a bounded, experimental two-edge signed-term evaluator with a closed non-elevating report, deterministic consumer-path demo and adversarial scope, key and time tests. The local `delegate` action is an explicit experimental rule, not CAWG conformance or authenticated authority.
 - Reconcile 45 proposed verifier tests in the December Delegated Creator Sessions 7–8 drafts with related local evidence, missing mechanisms, external evidence and upstream decisions. This inventory establishes no new CAWG conformance or viewer outcome.
 
 - Experimental Sessions 5–6 two-party delegation integrity, scope/consent assessment, offline source-claim authentication and closed public report schema. Six-case executable Wave 1 coverage and Q1–Q23 reconciliation; independent recognition, genuine signed-asset interoperability and legal consent remain unestablished.

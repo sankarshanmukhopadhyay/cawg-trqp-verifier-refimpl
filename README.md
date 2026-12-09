@@ -36,6 +36,14 @@ The [v0.20.0 experimental capability release](https://github.com/sankarshanmukho
 
 **Assurance boundary:** These are feasibility and local conformance-evidence experiments, not CAWG-endorsed delegated-creator rules, legal authorization, verified enterprise identity, trusted signing time, or independently demonstrated C2PA/TRQP interoperability. The stable verifier APIs and operational profiles remain separate. [Issue #75](https://github.com/sankarshanmukhopadhyay/cawg-trqp-verifier-refimpl/issues/75) tracks remaining independent evidence.
 
+On `main` after v0.21.0, the [Sessions 7–8 two-edge experiment](docs/agentic-ai/taskforce-two-party-experiment.md#bounded-two-edge-chain-experiment)
+checks explicit local onward-delegation terms and scope attenuation for a
+brand → agency → creator fixture. Run
+`python scripts/run_taskforce_chain_demo.py --output /tmp/taskforce-chain.json`
+after installation. Its positive outcome is signed-term applicability under
+public fixture keys; authenticated authority, asset binding, status history
+and a public sponsorship label remain unestablished.
+
 **For reproducibility:** use the versioned release/tag rather than later changes on `main`.
 
 ## Experimental consent-evidence boundary (v0.21.0)

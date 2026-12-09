@@ -108,6 +108,46 @@ revocation needs authenticated signing and status history, not merely the
 caller-supplied `used_at` value. These are deliberately non-positive states
 until the relevant evidence or policy is supplied.
 
+#### Bounded two-edge chain experiment
+
+The [two-edge assessor](../../src/cawg_trqp_refimpl/experimental_two_edge_chain.py)
+now composes two *local signed-term assessments* for one exact context:
+brand → agency → creator. This is a repository-local convention, not a CAWG
+delegation assertion or TRQP profile. The brand–agency statement must sign
+both `delegate` and every child action; the agency–creator statement must
+carry no further `delegate` action. Child resources, purposes and validity
+interval must be subsets of the parent. The same locally pinned agency key
+must countersign the parent and sign the child. The operation is checked
+against the child using the agency as its immediate principal, while the
+caller-specified brand is checked against the parent. A missing parent,
+unknown key, missing onward permission, scope expansion or mismatched agency
+cannot produce a positive signed-term chain outcome.
+
+The [closed report schema](../../schemas/experimental-two-edge-chain.schema.json)
+permits `signed_terms_in_scope` only alongside verified *local* integrity on
+both edges. `assured_authority` remains `indeterminate` even then. The
+caller supplies the context digest, use time and evaluation time; no actual
+C2PA coverage, trusted signing time, organizational authority, issuer
+recognition, status history, consent or viewer label is established. The
+experiment has exactly two edges, exact identifiers and no wildcard scope;
+it does not define generic transitive authority or credential syntax.
+
+Run the public fixture against the actual consumer path:
+
+```bash
+python scripts/run_taskforce_chain_demo.py --output /tmp/taskforce-chain.json
+pytest -q tests/test_taskforce_two_edge_chain.py
+```
+
+The deterministic fixture keys in
+[`taskforce_chain_fixtures.py`](../../scripts/taskforce_chain_fixtures.py)
+are public test material. The demo validates the closed report and includes
+wrong-actor and missing-parent counterexamples. For a real sponsorship case,
+the upstream representation, signer authority, link-specific revocation,
+trusted signing time, authentic asset coverage and independent validation
+remain open in #75. Do not show the draft's public paid label from a local
+`signed_terms_in_scope` result.
+
 ## Offline authenticated source evidence (local experimental body)
 
 The [source evidence adapter](../../src/cawg_trqp_refimpl/experimental_source_evidence.py)

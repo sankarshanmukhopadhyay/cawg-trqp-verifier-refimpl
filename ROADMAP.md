@@ -55,6 +55,13 @@ passes. Before any multi-edge authority implementation, specify the signed
 onward-delegation permission and attenuation rule; otherwise transitive
 authority would be inferred from two unrelated single-edge signatures.
 
+The post-reconciliation [bounded two-edge experiment](docs/agentic-ai/taskforce-two-party-experiment.md#bounded-two-edge-chain-experiment)
+tests a repository-local signed `delegate` action, child attenuation and
+agency key continuity for one exact context. It remains a signed-term
+feasibility check: neither a public paid label nor authenticated governance,
+asset binding, trusted time or live status follows from its local positive
+result. The matrix classifies sponsorship T2 as partial local evidence only.
+
 ## Post-v0.20.0 experimental consent evidence tranche
 
 The repository-local consent evaluator and two synthetic cross-taskforce scenarios separate consent evidence, delegated authority, historical use and current withdrawal. Matching claimed consent is not authentic consent; independent trust and signing-time evidence remain unsupported. This bounded extension does not constitute expansion into a consent registry, legal adjudication or a CAWG conformance profile. See [experimental consent assurance](docs/agentic-ai/experimental-consent-assurance.md) and [external gate #75](https://github.com/sankarshanmukhopadhyay/cawg-trqp-verifier-refimpl/issues/75).
