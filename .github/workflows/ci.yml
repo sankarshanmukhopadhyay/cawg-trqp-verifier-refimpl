@@ -5,6 +5,16 @@ on:
   pull_request:
 
 jobs:
+  docs-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - run: bundle exec jekyll build --baseurl "/cawg-trqp-verifier-refimpl"
+
   test:
     runs-on: ubuntu-latest
     strategy:
