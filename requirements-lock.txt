@@ -22,4 +22,4 @@ pluggy==1.7.0
 Pygments==2.21.0
 coverage==7.16.2
 typing_extensions==4.16.0
-PyYAML==6.0.4
+PyYAML==6.0.5
